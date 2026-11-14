@@ -2,30 +2,6 @@
 
 'use strict';
 
-// Professional page loading with error handling
-window.addEventListener('load', function() {
-  try {
-    const loadingScreen = document.getElementById('loading-screen');
-    const contentWrapper = document.querySelector('.content-wrapper');
-
-    if (loadingScreen && contentWrapper) {
-      setTimeout(() => {
-        loadingScreen.classList.add('hidden');
-        contentWrapper.classList.add('visible');
-        
-        // Remove loading screen from DOM after animation
-        setTimeout(() => {
-          if (loadingScreen.parentNode) {
-            loadingScreen.style.display = 'none';
-          }
-        }, 500);
-      }, 1200);
-    }
-  } catch (error) {
-    console.warn('Loading screen error:', error);
-  }
-});
-
 // Mobile menu toggle with accessibility
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
@@ -128,29 +104,65 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
+// Reveal page sections as they enter the viewport without hiding content when
+// motion is reduced or IntersectionObserver is unavailable.
+document.addEventListener('DOMContentLoaded', function() {
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motionPreference.matches || !('IntersectionObserver' in window)) return;
+
+  const revealTargets = document.querySelectorAll([
+    '#services .section-heading',
+    '#services .card-professional',
+    '#services .service-prices',
+    '#courses .section-heading',
+    '#courses .course-card',
+    '#courses .course-price-note',
+    '#contact .section-heading',
+    '#contact .card-professional',
+    '#contact .gradient-primary'
+  ].join(', '));
+
+  if (!revealTargets.length) return;
+
+  const siblingIndexes = new Map();
+  revealTargets.forEach(element => {
+    element.classList.add('reveal-on-scroll');
+
+    if (element.classList.contains('card-professional')) {
+      const siblingIndex = siblingIndexes.get(element.parentElement) || 0;
+      const delay = Math.min(siblingIndex * 75, 300);
+      element.style.setProperty('--reveal-delay', `${delay}ms`);
+      siblingIndexes.set(element.parentElement, siblingIndex + 1);
+    }
+  });
+
+  document.documentElement.classList.add('motion-enabled');
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+
+      if (entry.target.classList.contains('card-professional')) {
+        window.setTimeout(() => {
+          entry.target.style.removeProperty('--reveal-delay');
+        }, 700);
+      }
+    });
+  }, {
+    rootMargin: '0px 0px -40px 0px',
+    threshold: 0.12
+  });
+
+  revealTargets.forEach(element => revealObserver.observe(element));
+});
+
 // Lazy load images with error handling
 document.addEventListener('DOMContentLoaded', function() {
   const images = document.querySelectorAll('img[src^="https://images.pexels.com"]');
-  
-  if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          if (img.dataset.src) {
-            img.src = img.dataset.src;
-            img.removeAttribute('data-src');
-            observer.unobserve(img);
-          }
-        }
-      });
-    });
 
-    images.forEach(img => {
-      imageObserver.observe(img);
-    });
-  }
-  
   // Handle image load errors gracefully
   images.forEach(img => {
     img.addEventListener('error', function() {
@@ -165,16 +177,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Add loading state for external resources
 document.addEventListener('DOMContentLoaded', function() {
-  // Preload critical images
-  const heroImage = document.querySelector('section img');
-  if (heroImage && heroImage.src) {
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.href = heroImage.src;
-    document.head.appendChild(link);
-  }
-
   // Course card email functionality
   const courseCards = document.querySelectorAll('.course-card');
   const email = 'edisonkipkemoi319@gmail.com';
@@ -299,8 +301,13 @@ document.addEventListener('DOMContentLoaded', function() {
           try {
             window.location.href = mailtoLink;
           } catch (e) {
-            // Last resort: Show alert with email info
-            alert(`To inquire about ${courseName} course, please email:\n\n${email}\n\nSubject: ${subject}`);
+            // Last resort: show a small inline notice instead of an intrusive alert
+            const notice = document.createElement('div');
+            notice.className = 'fixed inset-x-4 bottom-4 z-50 rounded-xl bg-slate-900 text-white px-4 py-3 shadow-lg text-sm';
+            notice.setAttribute('role', 'status');
+            notice.textContent = `Email client could not open automatically. Please email ${email} with the subject: ${subject}`;
+            document.body.appendChild(notice);
+            setTimeout(() => notice.remove(), 5000);
           }
           // Clean up link
           if (link.parentNode) {
@@ -327,4 +334,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
-
