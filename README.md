@@ -12,7 +12,8 @@ Open `index.html` in a browser, or serve this folder with any static file server
 - `styles.css` contains the responsive visual styles and motion preferences.
 - `script.js` controls the mobile navigation and prepares contact form messages in the visitor's email app.
 - `assests/kk-optimized.jpg` is the locally stored studio portrait used on the page.
-- `favicon.svg` is the browser tab icon.
+- `assests/etechlogo.jpg` is the supplied brand logo; `assests/etechlogo-cropped.jpg` is its web-ready crop used in the header, footer and share previews.
+- `favicon.png` is a compact browser-tab icon made from the supplied logo.
 - `robots.txt` and `sitemap.xml` provide search crawlers with crawl guidance and the canonical homepage.
 
 ## Content notes
