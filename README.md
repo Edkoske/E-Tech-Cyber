@@ -12,13 +12,14 @@ Open `index.html` in a browser, or serve this folder with any static file server
 - `styles.css` contains the responsive visual styles and motion preferences.
 - `script.js` controls the mobile navigation and prepares contact form messages in the visitor's email app.
 - `assests/kk-optimized.jpeg` is the studio portrait used on the page.
-- `assests/etechlogo.jpg` is the supplied brand logo; `assests/etechlogo-cropped.jpg` is its web-ready crop used in the header, footer and share previews.
+- `assests/etechlogo.jpg` is the supplied brand logo; `assests/etechlogo-cropped.jpg` is its web-ready crop used in the header and footer.
+- `assests/og-cover.jpg` is the 1200 x 630 social sharing image, composed using the supplied logo.
 - `favicon.png` is a compact browser-tab icon made from the supplied logo.
 - `robots.txt` and `sitemap.xml` provide search crawlers with crawl guidance and the canonical homepage.
 
 ## Content notes
 
-- The contact form uses `mailto:` and does not submit to a server. Visitors need an email app configured to send the prepared message.
+- The contact form uses `mailto:` and does not submit to a server. Visitors need an email app configured to send the prepared message; a WhatsApp alternative is also available.
 - Portfolio visuals are clearly labelled illustrative concepts, not completed client projects. Replace or supplement them with approved real work when available.
 - The testimonial section is intentionally a placeholder for genuine feedback shared with permission.
 - Update business contact details and service listings in `index.html` when they change.

@@ -343,6 +343,9 @@ a.contact-card:hover { transform: translateY(-2px); border-color: #8cdaed; }
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: #00a9d2; box-shadow: 0 0 0 3px #00c8ff20; }
 .form-submit { width: 100%; margin-top: 18px; border: 0; }
 .form-status { min-height: 18px; margin: 10px 0 0; color: #a12e2e; font-size: 10px; }
+.form-alternative { margin: 12px 0 0; color: var(--muted); text-align: center; font-size: 10px; }
+.form-alternative a { color: #007fa4; font-weight: 700; }
+.form-alternative a:hover { color: #005b7b; }
 
 .footer { color: #c1ccda; background: #050b14; }
 .footer-main { display: grid; grid-template-columns: 1.35fr .7fr 1fr 1.12fr; gap: 50px; padding-top: 63px; padding-bottom: 50px; }
