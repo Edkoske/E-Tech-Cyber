@@ -139,8 +139,9 @@ h2 { font-size: clamp(2.15rem, 4vw, 3.65rem); line-height: 1.12; font-weight: 70
 
 .services { position: relative; }
 .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.service-card { min-height: 340px; padding: 27px 29px 25px; border: 1px solid #e7edf3; border-radius: 9px; background: white; box-shadow: 0 8px 26px #0e25400a; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.service-card { min-height: 340px; overflow: hidden; padding: 27px 29px 25px; border: 1px solid #e7edf3; border-radius: 9px; background: white; box-shadow: 0 8px 26px #0e25400a; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .service-card:hover { transform: translateY(-4px); border-color: #a9eaff; box-shadow: 0 16px 36px #0e254014; }
+.service-image { display: block; width: calc(100% + 58px); height: 154px; margin: -27px -29px 22px; background: #e8eef3; object-fit: cover; }
 .service-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
 .service-icon { display: grid; width: 43px; height: 43px; place-content: center; border-radius: 9px; background: #e4faff; color: #008eb7; font: 700 23px var(--font-display); }
 .service-icon-purple { background: #f1eaff; color: #7952bd; }
@@ -416,6 +417,7 @@ a.contact-card:hover { transform: translateY(-2px); border-color: #8cdaed; }
   .about-details { padding: 0 2px; }
   .service-grid { grid-template-columns: 1fr; }
   .service-card { min-height: unset; padding: 24px; }
+  .service-image { width: calc(100% + 48px); height: 142px; margin: -24px -24px 20px; }
   .service-card-wide { grid-column: auto; grid-template-columns: 1fr; }
   .wide-service-list { padding: 17px 0 0; border-top: 1px solid var(--line); border-left: 0; }
   .showcase-intro { margin-bottom: 33px; }
@@ -490,6 +492,7 @@ a.contact-card:hover { transform: translateY(-2px); border-color: #8cdaed; }
   .hero-bottom { flex-direction: column; gap: 5px; }
   .about-photo { height: 295px; }
   .service-card ul { grid-template-columns: 1fr; }
+  .service-image { height: 132px; }
   .wide-service-list { grid-template-columns: 1fr 1fr; }
   .concept-art { height: 154px; }
   .concept-window { width: 86%; height: 82%; }

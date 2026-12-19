@@ -14,6 +14,7 @@ Open `index.html` in a browser, or serve this folder with any static file server
 - `assests/kk-optimized.jpeg` is the studio portrait used on the page.
 - `assests/etechlogo.jpg` is the supplied brand logo; `assests/etechlogo-cropped.jpg` is its web-ready crop used in the header and footer.
 - `assests/og-cover.jpg` is the 1200 x 630 social sharing image, composed using the supplied logo.
+- Service photos are locally hosted Unsplash images used as illustrative examples, not photos of the business premises or completed client work. They are used under the [Unsplash License](https://unsplash.com/license).
 - `favicon.png` is a compact browser-tab icon made from the supplied logo.
 - `robots.txt` and `sitemap.xml` provide search crawlers with crawl guidance and the canonical homepage.
 
